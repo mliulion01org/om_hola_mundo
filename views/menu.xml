@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción que abre la vista principal del módulo -->
+    <record id="action_om_hola_mundo" model="ir.actions.client">
+        <field name="name">OM Hola Mundo</field>
+        <field name="tag">home</field>
+    </record>
+
+    <!-- Ítem de menú raíz (aparece en el home como icono) -->
+    <menuitem
+        id="menu_om_hola_mundo_root"
+        name="OM Hola Mundo"
+        action="action_om_hola_mundo"
+        sequence="100"
+        web_icon="om_hola_mundo,static/description/icon.png"
+    />
+
+</odoo>
