@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_om_hola_om_hola,om_hola.om_hola,model_om_hola_om_hola,base.group_user,1,1,1,1
