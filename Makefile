@@ -160,6 +160,13 @@ git-submodule-add:  ## git submodule add -b $(BRANCH) $(URL) $(DIR)
 
 
 
+.PHONY: git-submodule-update
+git-submodule-update:  ## git submodule update --init --recursive
+	@$(info -------------------------------- make $@ --------------------------------)
+	git submodule update --init --recursive
+
+
+
 
 # ============================================================
 #  util
