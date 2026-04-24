@@ -1,0 +1,4 @@
+[submodule "addons/om_lxml"]
+	path = addons/om_lxml
+	url = git@github.com:mliulion01org/om_lxml.git
+	branch = main

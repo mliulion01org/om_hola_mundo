@@ -48,7 +48,7 @@ _CYAN   := \033[36m
 _RED    := \033[31m
 
 
-function-require-vars = $(foreach var,$1,$(if $($(var)),,$(error Falta variable $(var))))
+function-require-vars = $(foreach var,$1,$(if $($(var)),,$(error Falta variable $(var) )))
 
 
 
@@ -144,6 +144,21 @@ scaffold:  ## docker compose exec $(DOCKER_ODOO_SERVICE) /entrypoint.sh odoo sca
 	@$(info -------------------------------- make $@ --------------------------------)
 	$(call function-require-vars, MODULO)
 	docker compose exec $(DOCKER_ODOO_SERVICE) /entrypoint.sh odoo scaffold $(MODULO) $(DOCKER_ODOO_ADDONS_DIR)
+
+
+
+# ============================================================
+#  git
+# ============================================================
+
+
+.PHONY: git-submodule-add
+git-submodule-add:  ## git submodule add -b $(BRANCH) $(URL) $(DIR)
+	@$(info -------------------------------- make $@ --------------------------------)
+	$(call function-require-vars, URL DIR BRANCH)
+	git submodule add -b $(BRANCH) $(URL) $(DIR)
+
+
 
 
 # ============================================================
